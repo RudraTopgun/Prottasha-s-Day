@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08091b">
+  <title>A Universe Named Prottasha ✦</title>
+  <meta name="description" content="A little universe, made with love, for Prottasha.">
+  <style>
+    :root {
+      --night: #08091b;
+      --lavender: #c9b6ff;
+      --pink: #ffb8d2;
+      --white: #fff8ff;
+      --muted: #c7c2df;
+      --glass: rgba(20, 19, 49, .68);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% 15%, #29204d 0%, #11122c 38%, var(--night) 78%);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    #stars, #shooting-stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .star {
+      position: absolute; width: 2px; height: 2px; border-radius: 50%;
+      background: #fff; opacity: .65; box-shadow: 0 0 8px 2px rgba(211,197,255,.5);
+      animation: twinkle var(--duration) ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .18; transform: scale(.7); } to { opacity: 1; transform: scale(1.5); } }
+    .shooting {
+      position: absolute; width: 110px; height: 1px;
+      background: linear-gradient(90deg, #fff, transparent);
+      transform: rotate(-35deg); opacity: 0;
+      animation: shoot 1.3s ease-out forwards;
+    }
+    @keyframes shoot { 0% { opacity: 0; translate: 0 0; } 10% {opacity: 1;} 100% {opacity: 0; translate: -240px 150px;} }
+    .nebula {
+      position: fixed; width: 48vw; height: 48vw; max-width: 650px; max-height: 650px;
+      border-radius: 50%; filter: blur(75px); opacity: .13; pointer-events: none; z-index: 0;
+    }
+    .nebula.one { background: #9a5cff; top: 8%; left: -20%; }
+    .nebula.two { background: #ed6eaa; right: -20%; top: 48%; }
+    main { position: relative; z-index: 1; }
+    section { min-height: 100svh; padding: 90px 22px; display: grid; place-items: center; }
+    .hero { text-align: center; align-content: center; }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: .28em; font: 11px/1.6 Arial, sans-serif;
+      color: var(--lavender); margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(2.7rem, 8vw, 6.6rem); line-height: .98; font-weight: 400; margin: 0; }
+    h1 span { display: block; color: var(--pink); font-style: italic; text-shadow: 0 0 35px #ff9ac966; }
+    .hero p { max-width: 620px; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.25rem); line-height: 1.8; margin: 28px auto; }
+    .button {
+      border: 1px solid rgba(225,210,255,.5); color: white; cursor: pointer;
+      background: linear-gradient(120deg, rgba(143,111,221,.32), rgba(225,131,181,.22));
+      padding: 14px 24px; border-radius: 999px; transition: .25s;
+      box-shadow: 0 0 28px rgba(181,144,255,.13);
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 0 35px rgba(221,165,255,.3); }
+    .scroll-hint { margin-top: 55px; color: #a9a2c8; font: 10px Arial,sans-serif; letter-spacing: .2em; }
+    .panel { width: min(760px, 100%); padding: clamp(26px, 5vw, 54px); border: 1px solid rgba(218,202,255,.2);
+      border-radius: 26px; background: var(--glass); backdrop-filter: blur(14px);
+      box-shadow: 0 20px 80px rgba(0,0,0,.25); text-align: center; }
+    h2 { font-size: clamp(2rem, 5vw, 3.7rem); font-weight: 400; margin: 0 0 18px; }
+    h2 em { color: var(--pink); font-weight: 400; }
+    .lead { color: var(--muted); line-height: 1.85; font-size: 1.08rem; }
+    .galaxy-wrap { width: min(330px, 78vw); aspect-ratio: 1; margin: 30px auto; position: relative; display: grid; place-items: center; }
+    .orbit { position: absolute; width: 100%; height: 42%; border: 1px solid #d4baff66; border-radius: 50%; transform: rotate(-28deg); }
+    .orbit.two { transform: rotate(58deg); width: 82%; height: 70%; border-color: #ffb8d255; }
+    .core { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #fff2ff, #e3a9ff 22%, #8659c9 55%, #2d2259 78%);
+      box-shadow: 0 0 35px #d4a0ff, 0 0 95px #a46aff88; color: #28163f; font-size: 1.1rem; text-align:center; }
+    .planet { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: #ffd7e9; box-shadow: 0 0 18px #ffb8d2; top: 18%; left: 15%; }
+    .planet.p2 { top: 73%; left: 78%; width: 11px; height: 11px; background: #cbbaff; }
+    .memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+    .memory {
+      min-height: 115px; border: 1px solid #cbbaff44; border-radius: 16px; padding: 17px 10px;
+      background: #ffffff08; color: var(--white); cursor: pointer; transition: .2s;
+    }
+    .memory:hover { background: #c9b6ff19; transform: translateY(-3px); }
+    .memory b { display: block; color: var(--pink); font-size: 1rem; margin-bottom: 8px; font-weight: 400; }
+    .memory small { color: var(--muted); line-height: 1.4; }
+    .reveal { min-height: 100px; margin-top: 20px; color: #f4eaff; line-height: 1.8; }
+    .envelope {
+      width: min(310px, 80vw); height: 190px; margin: 32px auto; position: relative; cursor: pointer;
+      background: linear-gradient(145deg, #b58cdb, #7554a8); border-radius: 8px;
+      box-shadow: 0 18px 45px #0006; display: grid; place-items: center; overflow: hidden;
+    }
+    .envelope:before { content:""; position:absolute; inset:0; background:linear-gradient(35deg,transparent 49%,#e4c7f3 50%,transparent 51%),linear-gradient(-35deg,transparent 49%,#d5b4ed 50%,transparent 51%); opacity:.8; }
+    .envelope .flap { position:absolute; top:0; left:0; width:0; height:0; border-left:155px solid transparent; border-right:155px solid transparent; border-top:110px solid #d9b9ed; transform-origin:top; transition:transform .7s; z-index:2; }
+    .envelope.open .flap { transform: rotateX(180deg); }
+    .seal { z-index:3; width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f7c5dc;color:#713b70;font-size:20px; }
+    .letter { display:none; text-align:left; line-height:1.9; color:#f1eaff; font-size:1.05rem; white-space:pre-line; }
+    .letter.show { display:block; animation: fade .9s ease; }
+    @keyframes fade { from {opacity:0; transform:translateY(12px)} to {opacity:1;transform:none} }
+    .final-line { color: var(--pink); font-style: italic; font-size: clamp(1.5rem,4vw,2.4rem); line-height:1.5; margin-top:25px; }
+    footer { text-align:center; color:#8f89ad; font:11px Arial,sans-serif; letter-spacing:.12em; padding:28px 12px 45px; position:relative;z-index:1; }
+    @media(max-width:560px) { .memory-grid { grid-template-columns:1fr; } .memory { min-height:85px; } section { padding:75px 18px; } }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div id="stars"></div><div id="shooting-stars"></div>
+  <div class="nebula one"></div><div class="nebula two"></div>
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">A little universe, made just for you</div>
+        <h1>Somewhere in infinity,<span>there is you.</span></h1>
+        <p>Among all the stars, all the galaxies, and all the possibilities in this universe, today is the day I want to celebrate one extraordinary person.</p>
+        <button class="button" onclick="document.querySelector('#universe').scrollIntoView({behavior:'smooth'})">Enter your universe ✦</button>
+        <div class="scroll-hint">SCROLL TO DISCOVER · MADE WITH LOVE</div>
+      </div>
+    </section>
+
+    <section id="universe">
+      <div class="panel">
+        <div class="eyebrow">A discovery beyond astronomy</div>
+        <h2>A universe named <em>Prottasha</em></h2>
+        <p class="lead">I have spent so much time looking at the stars, wondering about distant worlds. Then life gave me a reason to look at the world a little differently: you.</p>
+        <div class="galaxy-wrap" aria-label="A glowing galaxy with Prottasha at its centre">
+          <div class="orbit"></div><div class="orbit two"></div>
+          <div class="planet"></div><div class="planet p2"></div>
+          <div class="core">Prottasha<br>✦</div>
+        </div>
+        <p class="lead">If every star held a memory, I think the night sky would never be big enough to contain all the little moments I want to keep with you.</p>
+        <button class="button" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Explore the little things</button>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="panel">
+        <div class="eyebrow">Tap a star to reveal a thought</div>
+        <h2>Little things, <em>infinite meaning</em></h2>
+        <p class="lead">Some of the things I never want to take for granted.</p>
+        <div class="memory-grid">
+          <button class="memory" onclick="reveal(0)"><b>✧ Your smile</b><small>A light I never get tired of seeing</small></button>
+          <button class="memory" onclick="reveal(1)"><b>✧ Your voice</b><small>A familiar sound in a noisy world</small></button>
+          <button class="memory" onclick="reveal(2)"><b>✧ Your little ways</b><small>The details that make you, you</small></button>
+        </div>
+        <div class="reveal" id="memory-reveal" aria-live="polite">Choose a little star. It has something to tell you.</div>
+        <button class="button" onclick="document.querySelector('#letter-section').scrollIntoView({behavior:'smooth'})">There's one more thing…</button>
+      </div>
+    </section>
+
+    <section id="letter-section">
+      <div class="panel">
+        <div class="eyebrow">A letter from my heart</div>
+        <h2>Open when you're <em>ready</em></h2>
+        <p class="lead">I couldn't put everything I feel into a gift box. So I put a little of it here.</p>
+        <div class="envelope" id="envelope" onclick="openLetter()" role="button" tabindex="0" aria-label="Open the birthday letter">
+          <div class="flap"></div><div class="seal">♥</div>
+        </div>
+        <div class="letter" id="letter">
+          My dearest Prottasha,
+
+          Happy Birthday, my love.
+
+          I don't know exactly when you became such an important part of my life. Maybe it happened in our conversations, in the little moments that made me smile, or in all the times I found myself thinking about you without even realising it.
+
+          I wish you could see yourself through my eyes for just a moment. You would understand how precious your smile is to me, how much your happiness matters, and how special all those little things you do really are.
+
+          I know life won't always be perfect. We may have difficult days and moments when understanding each other takes patience. But I hope we keep choosing kindness, honesty, and the effort to understand one another.
+
+          Today, I wish you a life full of courage, laughter, beautiful surprises, and dreams that come true. I hope you never forget how capable, wonderful, and deserving of happiness you are.
+
+          And if I get to be part of the chapters ahead, I hope I can celebrate your victories, support you through the hard days, and make many more ordinary moments feel special.
+
+          The universe is enormous, but somehow my favourite part of it is knowing that you are in it.
+
+          Happy Birthday, my beautiful girl.
+
+          With all my love,
+          Yours. ♥
+        </div>
+        <div class="final-line">“In every universe, I'd still hope to find you.”</div>
+        <p class="lead">Happy Birthday, Prottasha. ✦</p>
+      </div>
+    </section>
+  </main>
+  <footer>MADE UNDER THE SAME SKY · FOR PROTTASHA · WITH LOVE</footer>
+
+  <script>
+    // Create a gentle, randomized star field.
+    const starField = document.getElementById('stars');
+    for (let i = 0; i < 145; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+      star.style.animationDelay = (Math.random() * 4) + 's';
+      star.style.opacity = .25 + Math.random() * .7;
+      starField.appendChild(star);
+    }
+
+    // Occasional shooting stars.
+    function shootingStar() {
+      const s = document.createElement('i');
+      s.className = 'shooting';
+      s.style.left = (55 + Math.random() * 45) + '%';
+      s.style.top = (Math.random() * 55) + '%';
+      document.getElementById('shooting-stars').appendChild(s);
+      setTimeout(() => s.remove(), 1400);
+    }
+    setInterval(shootingStar, 4200);
+
+    const thoughts = [
+      "Your smile can turn an ordinary moment into one I want to remember. I hope life gives you a thousand reasons to smile.",
+      "Even on the busiest days, hearing from you can make the world feel a little softer. I hope you always feel heard, valued, and understood.",
+      "It's the small details, the expressions, the laughter, the way you see things. I don't need you to be anyone else. I love that you are you."
+    ];
+    function reveal(index) {
+      document.getElementById('memory-reveal').textContent = thoughts[index];
+    }
+    function openLetter() {
+      document.getElementById('envelope').classList.add('open');
+      document.getElementById('letter').classList.add('show');
+      document.getElementById('letter').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    document.getElementById('envelope').addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+    });
+  </script>
+</body>
+</html>
